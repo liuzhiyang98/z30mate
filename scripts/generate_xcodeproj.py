@@ -997,7 +997,7 @@ def verify(project_dir: Path, src_root: Path, probe_root: Path, all_swift, app_s
     print("[verify] 共享文件 BuildFile 标记数     :", shared_markers, "(预期", len(PROBE_SHARED), ")")
     print("[verify] 缺失文件引用                 :", missing if missing else "无")
     ok = (
-        disk_swift_main == 86  # V2 会话层三文件从 ProbeApp 迁到主 App（83→86）
+        disk_swift_main == 114  # V1.1 83 + 会话层迁移 3 + 前后端新增 27 + AIAssistViewModel 接线 1 = 114
         and disk_swift_probe == 7  # 探针自有 10-3=7，另 10 个经 PROBE_SHARED 共享
         and ref_count == disk_swift_all
         and src_count == expect_sources

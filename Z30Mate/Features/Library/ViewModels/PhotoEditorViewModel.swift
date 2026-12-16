@@ -37,6 +37,9 @@ final class PhotoEditorViewModel {
     private(set) var usesCompatiblePreview = false
     /// 一键出片成功说明：由 PhotoEditorNotice 按 AutoEnhanceResult 事实拼出，绝不写死。
     private(set) var exportNotice: String?
+    /// 功能⑤可解释化：一键出片实际生效/跳过的增强决策，供 EnhanceDecisionNote 展示。
+    /// 空数组 = 尚未做过一键出片，或本次是手动导出（无增强），不是占位数据。
+    private(set) var decisions: [EnhanceDecision] = []
     private var isLoadFailure = true
 
     let asset: PhotoAsset
@@ -67,19 +70,11 @@ final class PhotoEditorViewModel {
         self.previewSpec = session.watermark
     }
 
-
     var isRendering: Bool { if case .rendering = phase { return true }; return false }
     var isLoadingImage: Bool { if case .loading = phase { return true }; return false }
 
-    var exportedURL: URL? {
-        if case .exported(let url) = phase { return url }
-        return nil
-    }
-
-    var failure: Z30Error? {
-        if case .failed(let error) = phase { return error }
-        return nil
-    }
+    var exportedURL: URL? { if case .exported(let url) = phase { return url }; return nil }
+    var failure: Z30Error? { if case .failed(let error) = phase { return error }; return nil }
 
     /// 错误文案按失败阶段区分，避免把「读取失败」说成「导出失败」。
     var failureMessage: String {
@@ -91,15 +86,13 @@ final class PhotoEditorViewModel {
 
     var retryTitle: String { isLoadFailure ? "重试读取" : "重试导出" }
 
-
     /// fields 非空 = 开；fields == [] = 用户主动关闭。不另设 enabled 布尔值。
     var isWatermarkOn: Bool { !session.watermark.fields.isEmpty }
 
     /// 照片是否含可写进水印的参数；false 时 UI 给明确文案，但开关保持可切换，
     /// 否则无参数照片无法关掉水印走几何导出这条路（fields == [] 是合法导出）。
     var isWatermarkAvailable: Bool {
-        !session.watermark.fields.isEmpty
-            && !WatermarkText.segments(meta: meta, spec: session.watermark).isEmpty
+        !session.watermark.fields.isEmpty && !WatermarkText.segments(meta: meta, spec: session.watermark).isEmpty
     }
 
     var fieldsSummary: String {
@@ -110,7 +103,6 @@ final class PhotoEditorViewModel {
         session.watermark.fields = on ? WatermarkSpec.Field.allCases : []
         schedulePreviewUpdate()
     }
-
 
     var isPlateOn: Bool { session.watermark.background == .translucentBlack }
 
@@ -126,7 +118,6 @@ final class PhotoEditorViewModel {
         session.watermark.placement = value
         schedulePreviewUpdate()
     }
-
 
     var previewLine: String? {
         guard !previewSpec.fields.isEmpty else { return nil }
@@ -148,7 +139,6 @@ final class PhotoEditorViewModel {
 
     var previewEmptyMessage: String { session.watermark.fields.isEmpty ? "未添加水印" : "这张照片没有可写进水印的参数" }
 
-
     func rotateQuarterTurn() {
         session.rotationQuarterTurns = (session.rotationQuarterTurns + 1) % 4
     }
@@ -158,7 +148,6 @@ final class PhotoEditorViewModel {
         session.cropRectNormalized = preset.normalizedRect(
             pixelWidth: meta.pixelWidth, pixelHeight: meta.pixelHeight)
     }
-
 
     func loadPreviewStrip() async {
         isPreviewLoading = true
@@ -190,8 +179,9 @@ final class PhotoEditorViewModel {
         if isLoadFailure { await prepare() } else { await export() }
     }
 
-    /// 手动导出：只跑几何 + 水印，不增强。
+    /// 手动导出：只跑几何 + 水印，不增强；清掉上一次一键出片的决策，避免张冠李戴。
     func export() async {
+        decisions = []
         await exportVia({
             guard let image = self.image else { throw Z30Error.system("图像未就绪") }
             let data = try await self.editingService.render(
@@ -203,10 +193,16 @@ final class PhotoEditorViewModel {
     /// 一键出片：Service 内部编排几何 → 系统增强 → 水印 → JPEG（§3A）。
     /// scene 传 nil → .neutral；本入口从 EXIF 页进来，没有场景选择上下文。
     func oneTapExport() async {
+        decisions = []   // 失败不留上一次的决策，避免误导
         await exportVia({
             guard let image = self.image else { throw Z30Error.system("图像未就绪") }
             let output = try await self.editingService.oneTapExportDetailed(
                 session: self.session, image: image, meta: self.meta, scene: nil)
+            // 功能⑤：把真实 AutoEnhanceResult 翻成逐条决策；recorder 是 actor，须 await。
+            // 本 VM 从 EXIF 页进来，没有场景选择上下文 → scene 传 nil（style 仍由 result 携带）。
+            let recorder = EnhanceDecisionRecorder()
+            let decisions = await recorder.record(output.result, scene: nil)
+            self.decisions = decisions
             return (output.data, PhotoEditorNotice.make(
                 for: output.result, watermarkOn: self.isWatermarkOn))
         })
@@ -235,7 +231,6 @@ final class PhotoEditorViewModel {
             phase = .failed(.system("导出 JPEG 副本失败：\(error.localizedDescription)"))
         }
     }
-
 
     private func schedulePreviewUpdate() {
         debounceTask?.cancel()

@@ -8,6 +8,9 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
+		<!-- V2 AI 精修（D19② opt-in）：用户逐次同意后上传单张照片到云端抠图/精修，
+		     不关联身份、不用于追踪。purpose 集合无独立 AI 项，仍归 AppFunctionality
+		     （功能由用户主动触发）；逐次同意与最小化细节见 App 内同意页与 Info.plist 用途串。 -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypePhotosOrVideos</string>

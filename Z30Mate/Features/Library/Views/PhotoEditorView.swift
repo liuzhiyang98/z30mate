@@ -7,11 +7,15 @@ import UIKit
 struct PhotoEditorView: View {
     @State private var viewModel: PhotoEditorViewModel
     @State private var showShare = false
+    // V2 AI opt-in（D19②）：coordinator 由 ContentView 经 environment 注入，逐次同意；默认关闭。
+    @Environment(\.aiAssist) private var aiAssist: AIAssistViewModel?
 
     private let meta: PhotoMeta
+    private let asset: PhotoAsset
 
     init(asset: PhotoAsset, meta: PhotoMeta, image: CGImage?) {
         self.meta = meta
+        self.asset = asset
         _viewModel = State(initialValue: PhotoEditorViewModel(
             asset: asset, meta: meta, previewImage: image
         ))
@@ -22,6 +26,7 @@ struct PhotoEditorView: View {
             VStack(alignment: .leading, spacing: Z30Spacing.xxl) {
                 imagePreview
                 watermarkCard
+                if aiAssist != nil { aiAssistCard }
                 privacyNote
 
                 if viewModel.isLoadingImage {
@@ -48,6 +53,11 @@ struct PhotoEditorView: View {
                             .font(Z30Typography.footnote)
                             .foregroundStyle(Z30Colors.muted)
                     }
+                    // 功能⑤可解释化：一键出片成功后显示本次做了什么（纯本地）。
+                    // decisions 只在一键出片时非空；手动导出已被 VM 清空，故此处自然不显示。
+                    if !viewModel.decisions.isEmpty {
+                        EnhanceDecisionNote(decisions: viewModel.decisions)
+                    }
                 }
 
                 ExportActions(isBusy: viewModel.isRendering || viewModel.isLoadingImage) {
@@ -71,6 +81,18 @@ struct PhotoEditorView: View {
         }
         .sheet(isPresented: $showShare) {
             if let url = viewModel.exportedURL { ShareSheet(url: url) }
+        }
+        // AI 逐次同意页：只在用户点「AI 精修这一张」后由 coordinator 触发；取消/失败重开均重新同意。
+        .sheet(
+            isPresented: Binding(
+                get: { aiAssist?.isPresentingConsent ?? false },
+                set: { if !$0 { aiAssist?.decline() } }
+            )
+        ) {
+            AIConsentSheet(
+                onAgree: { aiAssist?.agree() },
+                onDecline: { aiAssist?.decline() }
+            )
         }
     }
 
@@ -250,6 +272,36 @@ struct PhotoEditorView: View {
                 .foregroundStyle(Z30Colors.warning).accessibilityHidden(true)
             Text("NEF 使用兼容预览，导出分辨率低于原图")
                 .font(Z30Typography.footnote).foregroundStyle(Z30Colors.warning)
+        }
+    }
+
+    /// AI 精修 opt-in 卡片：默认关闭，点按才弹逐次同意页；状态与错误来自 coordinator。
+    private var aiAssistCard: some View {
+        Z30Card(surface: Z30Colors.surface) {
+            VStack(alignment: .leading, spacing: Z30Spacing.sm) {
+                SectionHeader("AI 精修（可选）", subtitle: "默认关闭 · 每次需你同意后才上传这一张")
+                Text("核心处理全部在本机；只有你在这里主动开启并确认后，才会上传当前这一张到云端做抠图/精修。")
+                    .font(Z30Typography.caption)
+                    .foregroundStyle(Z30Colors.muted)
+
+                Button {
+                    aiAssist?.requestRefine(for: asset)
+                } label: {
+                    Label("AI 精修这一张", systemImage: IconSet.oneTap)
+                        .font(Z30Typography.headline)
+                        .foregroundStyle(Z30Colors.accent)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("AI 精修这一张，需逐次同意后上传")
+
+                if let assist = aiAssist, let message = assist.statusMessage {
+                    Text(message)
+                        .font(Z30Typography.footnote)
+                        .foregroundStyle(assist.phase == .failed ? Z30Colors.warning : Z30Colors.muted)
+                }
+
+            }
         }
     }
 

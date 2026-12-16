@@ -11,7 +11,7 @@ struct ConnectRootView: View {
                     Text("连接")
                         .font(Z30Typography.display)
                         .foregroundStyle(Z30Colors.ink)
-                    Text("相机连接能力将在 V1.1 开放")
+                    Text("相机连接为实验性功能，尚未真机验证，可能不可用")
                         .font(Z30Typography.caption)
                         .foregroundStyle(Z30Colors.muted)
                 }
