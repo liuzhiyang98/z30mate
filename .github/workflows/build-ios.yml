@@ -74,8 +74,9 @@ jobs:
       - name: 编译 Release 真机包（不做签名）
         # CODE_SIGNING_ALLOWED=NO 是整条流水线的核心：
         # 它让 xcodebuild 停在「产出 .app」这一步，不索要证书/描述文件/Team ID。
+        # tee 保留完整日志到文件，失败时作为 artifact 上传，便于无 admin 权限时读取错误。
         run: |
-          set -Eeuo pipefail
+          set -o pipefail
           xcodebuild \
             -project Z30MateApp.xcodeproj \
             -scheme Z30Mate \
@@ -85,7 +86,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_ENTITLEMENTS= \
-            build
+            build 2>&1 | tee xcodebuild.log
+
+      - name: 编译失败时上传日志（含错误原文）
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-error-log-${{ github.run_number }}
+          path: xcodebuild.log
+          retention-days: 14
 
       - name: 打包成未签名 IPA 并生成校验和
         id: pack
