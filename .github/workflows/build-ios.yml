@@ -87,6 +87,12 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_ENTITLEMENTS= \
             build 2>&1 | tee xcodebuild.log
+          # 把编译错误行转成 GitHub annotation，便于无 artifact 下载权限时公开读取
+          if [ -f xcodebuild.log ]; then
+            grep -E 'error:' xcodebuild.log | head -40 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done || true
+          fi
 
       - name: 编译失败时上传日志（含错误原文）
         if: failure()
@@ -95,6 +101,16 @@ jobs:
           name: xcodebuild-error-log-${{ github.run_number }}
           path: xcodebuild.log
           retention-days: 14
+
+      - name: 失败摘要写入 step summary（公开可读）
+        if: failure()
+        run: |
+          {
+            echo "## 编译失败 - xcodebuild 错误"
+            echo '```'
+            grep -E 'error:|BUILD FAILED|No such module|cannot|Saved tools' xcodebuild.log | head -60 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 打包成未签名 IPA 并生成校验和
         id: pack
