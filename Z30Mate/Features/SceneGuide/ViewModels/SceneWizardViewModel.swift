@@ -85,7 +85,8 @@ final class SceneWizardViewModel {
             let result = try await connection.writeProperty(property, value)
             switch result.outcome {
             case .written:
-                pushResults.append("\(label)：\(result.verifiedByReadback ? "已写入并回读确认" : "已写入但回读未确认（不报成功）"）")
+                let readbackState = result.verifiedByReadback ? "已写入并回读确认" : "已写入但回读未确认（不报成功）"
+                pushResults.append("\(label)：\(readbackState)")
                 if !result.verifiedByReadback {
                     lastError = "\(label) 回读未确认，状态未知；请以机身背屏为准。"
                 }

@@ -81,13 +81,20 @@ struct SceneWizardView: View {
     }
 
     private func previewCard(_ config: NamedSceneConfig) -> some View {
-        VStack(alignment: .leading, spacing: Z30Spacing.xs) {
+        // 抽成局部值，避免 SwiftUI Text 内联多层插值触发类型检查超时。
+        let apertureText: String = {
+            guard let aperture = config.aperture else { return "未给建议值（机身自调）" }
+            return "f/\(Int(aperture))"
+        }()
+        let isoText: String = config.iso.map(String.init) ?? "未给建议值"
+        let exposureText: String = config.exposureMode ?? "不给建议值"
+        return VStack(alignment: .leading, spacing: Z30Spacing.xs) {
             Text("生成结果").font(Z30Typography.headline).foregroundStyle(Z30Colors.ink)
-            Text("光圈 0x5007：\(config.aperture.map { "f/\(Int($0))" } ?? "未给建议值（机身自调）")")
+            Text("光圈 0x5007：\(apertureText)")
                 .font(Z30Typography.body).foregroundStyle(Z30Colors.ink)
-            Text("ISO 0x500F：\(config.iso.map(String.init) ?? "未给建议值")")
+            Text("ISO 0x500F：\(isoText)")
                 .font(Z30Typography.body).foregroundStyle(Z30Colors.ink)
-            Text("挡位 0x500E：\(config.exposureMode ?? "不给建议值")")
+            Text("挡位 0x500E：\(exposureText)")
                 .font(Z30Typography.body).foregroundStyle(Z30Colors.ink)
             Text(config.shutterSuggestion ?? "快门请机身自调")
                 .font(Z30Typography.body).foregroundStyle(Z30Colors.warning)
