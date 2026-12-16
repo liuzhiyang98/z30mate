@@ -9,7 +9,7 @@ final class CameraConnectionViewModel {
     private(set) var status: CameraStatus = .idle
     private(set) var lastError: String?
     private(set) var isBusy = false
-    private(set) var ssidInput = ""
+    var ssidInput = ""   // 用户输入框，需可写以支持 View 的 $ 绑定
 
     private let connection: any CameraConnection
 

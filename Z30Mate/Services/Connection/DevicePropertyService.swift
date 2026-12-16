@@ -15,9 +15,9 @@ actor DevicePropertyService {
     func read(_ property: DeviceProperty) async throws -> PropertyReadResult {
         let started = Date()
         let code = readOperationCode(for: property)
-        let raw = try await transport.send(code, [property.rawValue])
+        let raw = try await transport.send(code, [UInt32(property.rawValue)])
         let response = try decodePTPResponse(raw)
-        try requirePTPOK(response, operation: "读取属性 0x\(Self.hex(property.rawValue))")
+        try requirePTPOK(response, operation: "读取属性 0x\(Self.hex(UInt32(property.rawValue)))")
         let value = response.parameters.first ?? 0
         let elapsed = UInt64(max(0, Date().timeIntervalSince(started) * 1000))
         return PropertyReadResult(
@@ -65,7 +65,7 @@ actor DevicePropertyService {
             throw asZ30Error(error)
         }
 
-        let raw = try await transport.send(writeOperationCode(for: property), [property.rawValue, encoded])
+        let raw = try await transport.send(writeOperationCode(for: property), [UInt32(property.rawValue), encoded])
         let response = try decodePTPResponse(raw)
         guard response.rawCode == 0x2001 else {
             return PropertyWriteResult(

@@ -7,6 +7,8 @@ struct PhotoRating: Codable, Sendable, Equatable, Identifiable {
     var stars: Int          // 0...5，0 = 未评级
     var color: ColorLabel
 
+    var id: String { assetID }   // Identifiable：以照片本地标识为稳定 id
+
     enum ColorLabel: String, Codable, Sendable, CaseIterable, Identifiable {
         case none = "无标签"
         case red = "红"

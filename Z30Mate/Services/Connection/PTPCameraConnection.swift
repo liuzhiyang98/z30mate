@@ -49,7 +49,7 @@ actor PTPCameraConnection: CameraConnection, PTPCameraCapability {
     private var currentStatus: CameraStatus = .idle
 
     init(
-        sessionFactory: @Sendable (ProbeSessionConfig) throws -> PTPIPSession = { try PTPIPSession(config: $0) },
+        sessionFactory: @escaping @Sendable (ProbeSessionConfig) throws -> PTPIPSession = { try PTPIPSession(config: $0) },
         host: String = PTPCameraConnection.defaultHost
     ) {
         self.sessionFactory = sessionFactory
