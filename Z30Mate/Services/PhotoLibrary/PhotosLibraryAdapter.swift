@@ -3,6 +3,9 @@ import Foundation
 import CoreGraphics
 import ImageIO
 import Photos
+// presentLimitedLibraryPicker(from:) 由 PhotosUI 的 PHPhotoLibrary(PhotosUISupport) category 提供；
+// 只 import Photos 时 Swift 看不到该成员， compiler 报 no member 'presentLimitedLibraryPicker'。
+import PhotosUI
 import UIKit
 
 struct PhotosLibraryAdapter: PhotoLibraryService {
@@ -161,7 +164,7 @@ struct PhotosLibraryAdapter: PhotoLibraryService {
     private static func correctedFullImage(
         for asset: PHAsset, identifier: String
     ) async throws -> CGImage? {
-        let image = try await withCheckedThrowingContinuation { continuation in
+        let image: UIImage = try await withCheckedThrowingContinuation { continuation in
             var resumed = false
             let options = PHImageRequestOptions()
             options.isSynchronous = false
@@ -229,7 +232,7 @@ struct PhotosLibraryAdapter: PhotoLibraryService {
         ]
         let count = CGImageSourceGetCount(source)
         for index in 0..<max(count, 1) {
-            if let image = CGImageSourceCreateThumbnailAtIndex(source, index, options) {
+            if let image = CGImageSourceCreateThumbnailAtIndex(source, index, options as CFDictionary) {
                 return image
             }
         }

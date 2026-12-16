@@ -17,8 +17,8 @@ final class LibraryViewModel {
     private let photoLibrary: any PhotoLibraryService
     private let exifService: any EXIFService
 
-    // nonisolated：View.init 在非隔离上下文创建 VM，避免 main actor 隔离初始化报错。
-    nonisolated init(exifService: any EXIFService, photoLibrary: any PhotoLibraryService) {
+    // init 在 MainActor 上执行：authState 是隔离属性，nonisolated init 里赋值会被 Swift 5.9 报错。
+    init(exifService: any EXIFService, photoLibrary: any PhotoLibraryService) {
         self.exifService = exifService
         self.photoLibrary = photoLibrary
         authState = photoLibrary.currentAuthorization()
@@ -43,6 +43,9 @@ final class LibraryViewModel {
         } catch let error as Z30Error {
             isLoading = false
             listError = error
+        } catch {
+            isLoading = false
+            listError = .system("读取相册列表失败：\(error.localizedDescription)")
         }
     }
 
@@ -70,6 +73,8 @@ final class LibraryViewModel {
             )
         } catch let error as Z30Error {
             detailError = error
+        } catch {
+            detailError = .system("读取照片参数失败：\(error.localizedDescription)")
         }
     }
 

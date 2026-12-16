@@ -48,9 +48,9 @@ final class PhotoEditorViewModel {
     private static let debounceNanoseconds: UInt64 = 250_000_000
     private static let skeletonNanoseconds: UInt64 = 120_000_000
 
-    // nonisolated：View.init 在非隔离上下文创建 VM。EXIF 页传入的 meta 不再重读；
-    // 240 预览只作即时占位，导出前用注入的 PhotoLibraryService 预取全尺寸图。
-    nonisolated init(
+    // init 在 MainActor 上执行：image/session/previewSpec 是隔离属性，nonisolated init 里赋值会报错。
+    // EXIF 页传入的 meta 不再重读；240 预览只作即时占位，导出前预取全尺寸图。
+    init(
         asset: PhotoAsset,
         meta: PhotoMeta,
         previewImage: CGImage?,

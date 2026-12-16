@@ -1,7 +1,7 @@
 // 职责：场景推荐参数的纯值类型；id 为稳定标识，不用数组下标。
 import Foundation
 
-struct ScenePreset: Codable, Sendable, Equatable {
+struct ScenePreset: Codable, Sendable, Equatable, Identifiable {
     let id: String
     let title: String
     let category: String

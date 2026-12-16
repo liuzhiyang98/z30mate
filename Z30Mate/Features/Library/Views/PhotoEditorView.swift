@@ -123,7 +123,7 @@ struct PhotoEditorView: View {
                             title: preset.rawValue,
                             value: preset,
                             selection: viewModel.selectedCrop
-                        ) { viewModel.applyCrop(preset) }
+                        ) { _ in viewModel.applyCrop(preset) }
                     }
                 }
             }

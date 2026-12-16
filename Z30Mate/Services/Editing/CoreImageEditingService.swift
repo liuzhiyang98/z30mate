@@ -161,7 +161,8 @@ struct CoreImageEditingService: EditingService {
         var properties: [CFString: Any] = [
             kCGImageDestinationLossyCompressionQuality: 0.92
         ]
-        if exportExif, let metadata = exportedProperties(meta: meta) {
+        if exportExif {
+            let metadata = exportedProperties(meta: meta)
             for (key, value) in metadata { properties[key] = value }
         }
         CGImageDestinationAddImage(destination, image, properties as CFDictionary)

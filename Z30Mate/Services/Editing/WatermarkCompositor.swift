@@ -1,11 +1,11 @@
 // 职责：参数水印的 UIKit 离屏合成，逐条落地 DESIGN_V1.1-watermark §1–§4。
 // renderer.scale = 1，pt 数值等于像素；字体/底板/间距均为渲染像素比例，不是屏幕 pt。
-// 私有实现，唯一调用方是 CoreImageEditingService；UIKit 只在本文件与同目录内出现。
+// internal 实现，供 CoreImageEditingService 调用；UIKit 只在本文件与同目录内出现。
 import Foundation
 import CoreGraphics
 import UIKit
 
-private enum WatermarkCompositor {
+enum WatermarkCompositor {
     // #141415 = {colors.bg}；#FFFFFF = {colors.number}；均来自 design-choice.json，无新色值。
     private static let plateColor = UIColor(red: 20/255, green: 20/255, blue: 21/255, alpha: 1)
     private static let textColor = UIColor.white
@@ -64,7 +64,7 @@ private enum WatermarkCompositor {
 
     private static func bounds(_ text: NSAttributedString) -> CGRect {
         text.boundingRect(
-            with: CGSize(width: .greatestFiniteMagnitude, height: .greatestFiniteMagnitude),
+            with: CGSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude),
             options: [.usesLineFragmentOrigin], context: nil
         )
     }

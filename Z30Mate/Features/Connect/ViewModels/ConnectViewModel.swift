@@ -32,6 +32,8 @@ final class ConnectViewModel {
             await refreshStatus()
         } catch let error as Z30Error {
             unsupportedMessage = Self.notice(for: error)
+        } catch {
+            unsupportedMessage = Self.notice(for: .system(error.localizedDescription))
         }
     }
 
@@ -41,6 +43,8 @@ final class ConnectViewModel {
             _ = try await connection.listFiles(in: nil)
         } catch let error as Z30Error {
             unsupportedMessage = Self.notice(for: error)
+        } catch {
+            unsupportedMessage = Self.notice(for: .system(error.localizedDescription))
         }
     }
 

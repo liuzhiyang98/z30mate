@@ -20,8 +20,9 @@ final class LearnViewModel {
 
     private static let storageKey = "z30mate.learn.readIDs"
 
-    // nonisolated：View.init 在非隔离上下文创建 VM，避免 main actor 隔离初始化报错。
-    nonisolated init(store: any DataStore) {
+    // init 在 MainActor 上执行：SwiftUI 的 @State 初始化发生在主线程；
+    // 若标 nonisolated，写 readIDs/cards/loadError 这些隔离属性会被 Swift 5.9 判为跨隔离域改动。
+    init(store: any DataStore) {
         let saved = UserDefaults.standard.stringArray(forKey: Self.storageKey) ?? []
         readIDs = Set(saved)
         do {

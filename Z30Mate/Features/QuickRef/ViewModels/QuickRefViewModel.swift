@@ -13,8 +13,9 @@ final class QuickRefViewModel {
 
     private static let favoritesKey = "z30mate.favoriteScenes"
 
-    // nonisolated：View.init 在非隔离上下文创建 VM，避免「main actor-isolated initializer」编译错误。
-    nonisolated init(store: any DataStore) {
+    // init 在 MainActor 上执行：favorites/spec/presets/loadError 都是隔离属性，
+    // 在 nonisolated init 里赋值会被 Swift 5.9 判为跨隔离域改动。
+    init(store: any DataStore) {
         favorites = Set(UserDefaults.standard.stringArray(forKey: Self.favoritesKey) ?? [])
         do {
             spec = try store.loadCameraSpec()
