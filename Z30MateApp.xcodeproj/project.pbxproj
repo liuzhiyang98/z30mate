@@ -67,6 +67,9 @@
 		1DD9C6A07D95C6814EF958F1 /* CameraConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9500864ED0B940FA24F674A9 /* CameraConnection.swift */; };
 		83DF146DBB9765BE01C9B6EA /* PTPIPError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50E5BD51BDC7D549B234C45 /* PTPIPError.swift */; };
 		B29AD5515A058B6654E8B161 /* PTPIPPacket.swift in Sources */ = {isa = PBXBuildFile; fileRef = D485436D9ABED29F57B33D7C /* PTPIPPacket.swift */; };
+		F68C85024AD1CCB1B440EE54 /* PTPIPSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD3B8E9A7B4B73A7957FF997 /* PTPIPSession.swift */; };
+		5AE3EBE39A94DB11FF557D49 /* PTPIPSessionSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BE6F9F04D7BA823B82B38C /* PTPIPSessionSupport.swift */; };
+		A2D35244889A60154BCEFEAD /* ProbeLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C56309C6C3765B0DA03E4E6 /* ProbeLogStore.swift */; };
 		1D03B143ECF90B9F7786709C /* PropertyCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 116A2F0A0B8772B307EEBB9E /* PropertyCodec.swift */; };
 		7A08F2DDC11158204066363A /* StubCameraConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B13650C92B3B820E23DEE02 /* StubCameraConnection.swift */; };
 		6EF6DEDF0771053E93D86E99 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC7DCA9387E73AF6179BDC2E /* DataStore.swift */; };
@@ -86,16 +89,16 @@
 		4B13466FFFF9B3A57DB61855 /* CommandTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E7B766B23E459F2AC1588B /* CommandTestView.swift */; };
 		D4B630669DF53DF8472EA846 /* ConnectionStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54FFC7B6E8341ADFFBCE7939 /* ConnectionStatusView.swift */; };
 		6C0EC267971733E30F62A394 /* LogExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3132F8795942090097AFB661 /* LogExportView.swift */; };
-		E54A7BA0FF17EE71FA7922E5 /* PTPIPSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C84ABEC121264441FB1F61 /* PTPIPSession.swift */; };
-		E8D35D5AA5C185AE76C59B86 /* PTPIPSessionSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59B664BCD71E5A2990B175B /* PTPIPSessionSupport.swift */; };
 		534376BCB0C8EA9C8ED9059F /* ProbeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D4BAD7FCA70B061BD289C4 /* ProbeApp.swift */; };
 		1C03ED73F2D72D83FD98B295 /* ProbeCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38735FD2B4ECCBD16E0D553 /* ProbeCommand.swift */; };
-		67D497261F739F47B7A5C6F7 /* ProbeLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDE83640617C2C7362DEADA /* ProbeLogStore.swift */; };
 		20E092147DDEAF7A6AD3EBB3 /* ProbeRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE830D0E77E9CB413BCF1B7 /* ProbeRootView.swift */; };
 		FD20473C06211224D167CB12 /* ProbeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270A842460A9BBE4C289A6D6 /* ProbeViewModel.swift */; };
 		2A5F85EA643AE8B83B234F4A /* PTPIPPacket.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = D485436D9ABED29F57B33D7C /* PTPIPPacket.swift */; };
 		32CE485ECC4E85CDA26BAEC8 /* PropertyCodec.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 116A2F0A0B8772B307EEBB9E /* PropertyCodec.swift */; };
 		B5638A065C1B1F3F14196F19 /* PTPIPError.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = A50E5BD51BDC7D549B234C45 /* PTPIPError.swift */; };
+		7431664C5476E1F66C84E9F3 /* PTPIPSession.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = DD3B8E9A7B4B73A7957FF997 /* PTPIPSession.swift */; };
+		2F9EFF8E6E1820D861257437 /* PTPIPSessionSupport.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 19BE6F9F04D7BA823B82B38C /* PTPIPSessionSupport.swift */; };
+		584841C5E8062847762C15F1 /* ProbeLogStore.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 5C56309C6C3765B0DA03E4E6 /* ProbeLogStore.swift */; };
 		6E28036BFBDB8973D40561DE /* PTPTypes.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 797EAE649B9E7E30B1DA8E2A /* PTPTypes.swift */; };
 		71282E065A81B776EC52B26C /* ParameterValue.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 21592BB146C352D8CD8A3702 /* ParameterValue.swift */; };
 		F1544FC0D23D2FDCCB9EC4CC /* DeviceProperty.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 389C478FA21C3C93DA7ABFA8 /* DeviceProperty.swift */; };
@@ -171,6 +174,9 @@
 		9500864ED0B940FA24F674A9 /* CameraConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraConnection.swift; sourceTree = "<group>"; };
 		A50E5BD51BDC7D549B234C45 /* PTPIPError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPIPError.swift; sourceTree = "<group>"; };
 		D485436D9ABED29F57B33D7C /* PTPIPPacket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPIPPacket.swift; sourceTree = "<group>"; };
+		DD3B8E9A7B4B73A7957FF997 /* PTPIPSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPIPSession.swift; sourceTree = "<group>"; };
+		19BE6F9F04D7BA823B82B38C /* PTPIPSessionSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPIPSessionSupport.swift; sourceTree = "<group>"; };
+		5C56309C6C3765B0DA03E4E6 /* ProbeLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeLogStore.swift; sourceTree = "<group>"; };
 		116A2F0A0B8772B307EEBB9E /* PropertyCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PropertyCodec.swift; sourceTree = "<group>"; };
 		0B13650C92B3B820E23DEE02 /* StubCameraConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StubCameraConnection.swift; sourceTree = "<group>"; };
 		AC7DCA9387E73AF6179BDC2E /* DataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStore.swift; sourceTree = "<group>"; };
@@ -196,11 +202,8 @@
 		A5E7B766B23E459F2AC1588B /* CommandTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandTestView.swift; sourceTree = "<group>"; };
 		54FFC7B6E8341ADFFBCE7939 /* ConnectionStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStatusView.swift; sourceTree = "<group>"; };
 		3132F8795942090097AFB661 /* LogExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogExportView.swift; sourceTree = "<group>"; };
-		11C84ABEC121264441FB1F61 /* PTPIPSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPIPSession.swift; sourceTree = "<group>"; };
-		A59B664BCD71E5A2990B175B /* PTPIPSessionSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPIPSessionSupport.swift; sourceTree = "<group>"; };
 		64D4BAD7FCA70B061BD289C4 /* ProbeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeApp.swift; sourceTree = "<group>"; };
 		C38735FD2B4ECCBD16E0D553 /* ProbeCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeCommand.swift; sourceTree = "<group>"; };
-		1EDE83640617C2C7362DEADA /* ProbeLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeLogStore.swift; sourceTree = "<group>"; };
 		EBE830D0E77E9CB413BCF1B7 /* ProbeRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeRootView.swift; sourceTree = "<group>"; };
 		270A842460A9BBE4C289A6D6 /* ProbeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeViewModel.swift; sourceTree = "<group>"; };
 		A0326F23FCD082BF4AA6186A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -558,6 +561,9 @@
 			children = (
 				A50E5BD51BDC7D549B234C45 /* PTPIPError.swift */,
 				D485436D9ABED29F57B33D7C /* PTPIPPacket.swift */,
+				DD3B8E9A7B4B73A7957FF997 /* PTPIPSession.swift */,
+				19BE6F9F04D7BA823B82B38C /* PTPIPSessionSupport.swift */,
+				5C56309C6C3765B0DA03E4E6 /* ProbeLogStore.swift */,
 				116A2F0A0B8772B307EEBB9E /* PropertyCodec.swift */,
 			);
 			name = PTPIP;
@@ -680,11 +686,8 @@
 				A5E7B766B23E459F2AC1588B /* CommandTestView.swift */,
 				54FFC7B6E8341ADFFBCE7939 /* ConnectionStatusView.swift */,
 				3132F8795942090097AFB661 /* LogExportView.swift */,
-				11C84ABEC121264441FB1F61 /* PTPIPSession.swift */,
-				A59B664BCD71E5A2990B175B /* PTPIPSessionSupport.swift */,
 				64D4BAD7FCA70B061BD289C4 /* ProbeApp.swift */,
 				C38735FD2B4ECCBD16E0D553 /* ProbeCommand.swift */,
-				1EDE83640617C2C7362DEADA /* ProbeLogStore.swift */,
 				EBE830D0E77E9CB413BCF1B7 /* ProbeRootView.swift */,
 				270A842460A9BBE4C289A6D6 /* ProbeViewModel.swift */,
 			);
@@ -870,6 +873,9 @@
 				1DD9C6A07D95C6814EF958F1 /* CameraConnection.swift in Sources */,
 				83DF146DBB9765BE01C9B6EA /* PTPIPError.swift in Sources */,
 				B29AD5515A058B6654E8B161 /* PTPIPPacket.swift in Sources */,
+				F68C85024AD1CCB1B440EE54 /* PTPIPSession.swift in Sources */,
+				5AE3EBE39A94DB11FF557D49 /* PTPIPSessionSupport.swift in Sources */,
+				A2D35244889A60154BCEFEAD /* ProbeLogStore.swift in Sources */,
 				1D03B143ECF90B9F7786709C /* PropertyCodec.swift in Sources */,
 				7A08F2DDC11158204066363A /* StubCameraConnection.swift in Sources */,
 				6EF6DEDF0771053E93D86E99 /* DataStore.swift in Sources */,
@@ -896,16 +902,16 @@
 				4B13466FFFF9B3A57DB61855 /* CommandTestView.swift in Sources */,
 				D4B630669DF53DF8472EA846 /* ConnectionStatusView.swift in Sources */,
 				6C0EC267971733E30F62A394 /* LogExportView.swift in Sources */,
-				E54A7BA0FF17EE71FA7922E5 /* PTPIPSession.swift in Sources */,
-				E8D35D5AA5C185AE76C59B86 /* PTPIPSessionSupport.swift in Sources */,
 				534376BCB0C8EA9C8ED9059F /* ProbeApp.swift in Sources */,
 				1C03ED73F2D72D83FD98B295 /* ProbeCommand.swift in Sources */,
-				67D497261F739F47B7A5C6F7 /* ProbeLogStore.swift in Sources */,
 				20E092147DDEAF7A6AD3EBB3 /* ProbeRootView.swift in Sources */,
 				FD20473C06211224D167CB12 /* ProbeViewModel.swift in Sources */,
 				2A5F85EA643AE8B83B234F4A /* PTPIPPacket.swift in Sources (probe shared) */,
 				32CE485ECC4E85CDA26BAEC8 /* PropertyCodec.swift in Sources (probe shared) */,
 				B5638A065C1B1F3F14196F19 /* PTPIPError.swift in Sources (probe shared) */,
+				7431664C5476E1F66C84E9F3 /* PTPIPSession.swift in Sources (probe shared) */,
+				2F9EFF8E6E1820D861257437 /* PTPIPSessionSupport.swift in Sources (probe shared) */,
+				584841C5E8062847762C15F1 /* ProbeLogStore.swift in Sources (probe shared) */,
 				6E28036BFBDB8973D40561DE /* PTPTypes.swift in Sources (probe shared) */,
 				71282E065A81B776EC52B26C /* ParameterValue.swift in Sources (probe shared) */,
 				F1544FC0D23D2FDCCB9EC4CC /* DeviceProperty.swift in Sources (probe shared) */,

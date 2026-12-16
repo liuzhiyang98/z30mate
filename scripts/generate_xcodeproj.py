@@ -9,7 +9,7 @@
 
 设计约定（与 docs/XCODE_PROJECT_SETUP.md 一致）：
   * 两个 application target：Z30Mate（主 App）与 Z30MateProbe（V2.0 真机探针）。
-  * 主 target：Z30Mate/ 下 83 个 .swift 注册 PBXFileReference，其中 76 个进 Sources；
+  * 主 target：Z30Mate/ 下 86 个 .swift 注册 PBXFileReference（含 V2 迁入的会话层 3 文件），其中 79 个进 Sources；
     Package.swift 与 6 个 Z30CoreTests/*.swift 只注册引用、不进 Sources：
       - Package.swift 含 import PackageDescription，编进 App 必失败；
       - 测试文件含 @testable import Z30Core，App target 没有 Z30Core 模块。
@@ -44,6 +44,10 @@ PROBE_SHARED = [
     "Services/Connection/PTPIP/PTPIPPacket.swift",
     "Services/Connection/PTPIP/PropertyCodec.swift",
     "Services/Connection/PTPIP/PTPIPError.swift",
+    # V2 会话层：三文件原子迁移到主 App 后，探针通过共享 fileRef 继续引用（ProbeLogEntry 在 LogStore 内，三个都要）
+    "Services/Connection/PTPIP/PTPIPSession.swift",
+    "Services/Connection/PTPIP/PTPIPSessionSupport.swift",
+    "Services/Connection/PTPIP/ProbeLogStore.swift",
     "Models/PTPTypes.swift",
     "Models/ParameterValue.swift",
     "Models/DeviceProperty.swift",
@@ -943,7 +947,7 @@ def verify(project_dir: Path, src_root: Path, probe_root: Path, all_swift, app_s
     ref_count = len(swift_ref_lines)
     src_count = len(src_build_lines)
 
-    # 主 App Sources 预期 = app_sources；探针 Sources 预期 = 自有 + 共享 7 个
+    # 主 App Sources 预期 = app_sources；探针 Sources 预期 = 自有 + 共享 10 个
     expect_sources = len(app_sources) + len(probe_sources) + len(PROBE_SHARED)
 
     # 逐文件核对引用是否存在（主 App + 探针）
@@ -993,8 +997,8 @@ def verify(project_dir: Path, src_root: Path, probe_root: Path, all_swift, app_s
     print("[verify] 共享文件 BuildFile 标记数     :", shared_markers, "(预期", len(PROBE_SHARED), ")")
     print("[verify] 缺失文件引用                 :", missing if missing else "无")
     ok = (
-        disk_swift_main == 83
-        and disk_swift_probe == 10
+        disk_swift_main == 86  # V2 会话层三文件从 ProbeApp 迁到主 App（83→86）
+        and disk_swift_probe == 7  # 探针自有 10-3=7，另 10 个经 PROBE_SHARED 共享
         and ref_count == disk_swift_all
         and src_count == expect_sources
         and native_targets == 2
