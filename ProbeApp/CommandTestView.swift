@@ -40,12 +40,13 @@ struct CommandTestView: View {
     }
 
     private func commandRow(_ command: ProbeCommand) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let iconName = command.usesConnectPath ? "handshake" : "paperplane" // 拆开三元，减轻类型推断
+        return VStack(alignment: .leading, spacing: 8) {
             Button {
                 Task { await viewModel.runCommand(command) }
             } label: {
                 HStack {
-                    Image(systemName: command.usesConnectPath ? "handshake" : "paperplane")
+                    Image(systemName: iconName)
                     Text(command.title)
                     Spacer()
                     Image(systemName: "chevron.right").foregroundStyle(.secondary)
@@ -89,15 +90,24 @@ struct CommandTestView: View {
 private struct ResultDetailView: View {
     let result: ProbeResult
 
+    // 拆开三元，避免 SwiftUI 表达式类型推断超时（run#5 ProbeRootView 同类错误）
+    private var statusIcon: String {
+        result.frame.isOK ? "checkmark.circle.fill" : "exclamationmark.triangle.fill"
+    }
+
+    private var statusColor: Color {
+        result.frame.isOK ? Color.green : Color.red
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             // 状态行：OK / 非 OK 大声显示
             HStack(spacing: 8) {
-                Image(systemName: result.frame.isOK ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(result.frame.isOK ? .green : .red)
+                Image(systemName: statusIcon)
+                    .foregroundStyle(statusColor)
                 Text(result.statusLine)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(result.frame.isOK ? .green : .red)
+                    .foregroundStyle(statusColor)
             }
             .textSelection(.enabled)
 
