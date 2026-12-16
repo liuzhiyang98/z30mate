@@ -1,0 +1,8 @@
+// Info.plist 片段（供 Xcode target 配置，非构建文件；MVP 只需下面这一个用途字符串）。
+// 用途字符串明确「仅读取拍摄参数，照片不上传」，与 SPEC §8.3 / PRD 隐私约束一致。
+<key>NSPhotoLibraryUsageDescription</key>
+<string>仅用于读取你选择的照片的拍摄参数（快门、光圈、ISO、焦距），照片不会上传或离开你的设备。</string>
+
+// 以下键 MVP 明确不声明：
+// NSPhotoLibraryAddUsageDescription —— App 不写入相册。
+// NSLocalNetworkUsageDescription —— Wi-Fi 传图 V1.1 才实现，提前声明会引发审核疑问。

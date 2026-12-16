@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "presets": [
+    {
+      "id": "portrait-soft-bg",
+      "title": "人像 · 虚化背景",
+      "category": "人像",
+      "recommendedMode": "A",
+      "focalLengthMm": 50,
+      "aperture": 1.8,
+      "shutter": null,
+      "iso": 100,
+      "focusDistanceM": 2.0,
+      "tips": ["对焦点对准眼睛", "半按对焦后平移构图", "背景离主体越远越虚"],
+      "rationale": "50mm 等效 75mm 的视角配合 f/1.8 可压出浅景深；Z30 无机身防抖，快门不要低于 1/160s。"
+    },
+    {
+      "id": "landscape-wide",
+      "title": "风光 · 全景深",
+      "category": "风光",
+      "recommendedMode": "A",
+      "focalLengthMm": 24,
+      "aperture": 8,
+      "shutter": null,
+      "iso": 100,
+      "focusDistanceM": 3.6,
+      "tips": ["对焦在画面下三分之一处", "用三脚架时降低 ISO 到原生最低", "开启电子水平仪校准地平线"],
+      "rationale": "24mm 在 f/8、对焦约 3.6m 时接近超焦距，远景到近景都清晰；ISO 100 保留最多动态范围。"
+    },
+    {
+      "id": "night-handheld",
+      "title": "夜景 · 手持街拍",
+      "category": "夜景",
+      "recommendedMode": "M",
+      "focalLengthMm": 35,
+      "aperture": 2.8,
+      "shutter": "1/30",
+      "iso": 1600,
+      "focusDistanceM": null,
+      "tips": ["双手持机并靠住固定物", "用屏幕取景时开启电子防抖", "对高光点测光后再按曝光补偿"],
+      "rationale": "35mm 等效 52mm，f/2.8 与 1/30s 在手持与噪点之间取平衡；Z30 无机身防抖，低于 1/30s 容易糊。"
+    },
+    {
+      "id": "sports-freeze",
+      "title": "运动 · 凝固瞬间",
+      "category": "运动",
+      "recommendedMode": "S",
+      "focalLengthMm": 85,
+      "aperture": null,
+      "shutter": "1/1000",
+      "iso": 800,
+      "focusDistanceM": 5.0,
+      "tips": ["切换 AF-C 连续对焦并开启连拍", "提前半按对焦再跟随主体", "光线不足时优先升 ISO 而不是降快门"],
+      "rationale": "1/1000s 可凝固大多数高速动作；Z30 的 209 个对焦点覆盖画面，AF-C 下跟焦更稳。"
+    },
+    {
+      "id": "vlog-talking-head",
+      "title": "Vlog · 固定机位口播",
+      "category": "视频",
+      "recommendedMode": "M",
+      "focalLengthMm": 16,
+      "aperture": 4,
+      "shutter": "1/50",
+      "iso": 400,
+      "focusDistanceM": 1.0,
+      "tips": ["4K 30p 用 1/50s 快门保持自然动态模糊", "关闭自动曝光避免明暗跳变", "把麦克风靠近嘴部并避开空调噪声"],
+      "rationale": "16mm 等效 24mm 适合一臂距离自拍；1/50s 对应 30p 的 180 度快门角，f/4 让轻微移动不脱焦。"
+    },
+    {
+      "id": "indoor-lowlight",
+      "title": "室内 · 弱光抓拍",
+      "category": "室内",
+      "recommendedMode": "A",
+      "focalLengthMm": 35,
+      "aperture": 1.8,
+      "shutter": null,
+      "iso": 1600,
+      "focusDistanceM": 2.5,
+      "tips": ["先用最大光圈保住快门速度", "对焦在面部而不是背景", "ISO 超过 3200 时留意噪点与细节损失"],
+      "rationale": "室内照度低，f/1.8 比升 ISO 更能保住画质；35mm 等效 52mm 靠近人眼视角，适合环境与人物兼顾。"
+    }
+  ]
+}

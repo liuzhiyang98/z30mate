@@ -1,0 +1,129 @@
+# Z30Mate · iOS 未签名 IPA 构建流水线
+#
+# 目的：让只有 Windows 的用户也能拿到可侧载的 .ipa —— 编译交给 GitHub 的 macOS runner，
+#       签名留到 Windows 本地用免费 Apple ID 完成（见 docs/DEPLOY_WINDOWS_TO_IPHONE.md）。
+#
+# 关键事实：
+#   1. 全程不需要任何 Apple 凭据、不需要付费开发者账号、不需要配置 GitHub Secrets。
+#   2. 公开仓库的 macOS runner 免费；私有仓库会消耗账户 Actions 分钟配额（macOS 按 10 倍计）。
+#   3. 产物是「未签名 IPA」，只能侧载到自己的 iPhone，不能上架、不能分发给别人。
+
+name: 构建未签名 IPA（Z30Mate）
+
+on:
+  push:
+    branches: [main]
+    # 只改文档不触发编译，省 runner 分钟数
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'LICENSE*'
+      - 'THIRD_PARTY_LICENSES.txt'
+  workflow_dispatch:
+
+# 同一分支又推了新提交时，取消排队中/运行中的旧任务
+concurrency:
+  group: build-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+# 最小权限：只读代码，不写仓库、不读 secrets
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 编译未签名 IPA
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 打印工具链版本（编译失败时先核对这里）
+        run: |
+          set -Eeuo pipefail
+          xcodebuild -version
+          swift --version
+          echo "SPM 依赖：EXIFKit exact 0.1.0（首次构建需联网拉取）"
+
+      # 占位图标是二进制 PNG，不随文本源码仓库推送；用 Python 标准库在 CI 现场生成。
+      # 真正的 App 图标请用户后期用设计工具替换同名文件。
+      - name: 生成占位 App 图标（单色，无第三方依赖）
+        run: |
+          set -Eeuo pipefail
+          python3 - <<'PY'
+          import struct, zlib, pathlib
+          p = pathlib.Path("Z30Mate/Assets.xcassets/AppIcon.appiconset/AppIcon-1024x1024.png")
+          p.parent.mkdir(parents=True, exist_ok=True)
+          w = h = 1024
+          r, g, b = 0xFF, 0xB2, 0x24  # 琥珀主色 #FFB224
+          row = b"\x00" + bytes([r, g, b]) * w
+          raw = row * h
+          def chunk(t, d):
+            c = t + d
+            return struct.pack(">I", len(d)) + c + struct.pack(">I", zlib.crc32(c) & 0xffffffff)
+          png = (b"\x89PNG\r\n\x1a\n"
+                 + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                 + chunk(b"IDAT", zlib.compress(raw, 9))
+                 + chunk(b"IEND", b""))
+          p.write_bytes(png)
+          print(f"已生成占位图标 {p} ({len(png)} bytes)")
+          PY
+
+      - name: 编译 Release 真机包（不做签名）
+        # CODE_SIGNING_ALLOWED=NO 是整条流水线的核心：
+        # 它让 xcodebuild 停在「产出 .app」这一步，不索要证书/描述文件/Team ID。
+        run: |
+          set -Eeuo pipefail
+          xcodebuild \
+            -project Z30MateApp.xcodeproj \
+            -scheme Z30Mate \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_ENTITLEMENTS= \
+            build
+
+      - name: 打包成未签名 IPA 并生成校验和
+        id: pack
+        run: |
+          set -Eeuo pipefail
+
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/Z30Mate.app"
+          if [ ! -d "$APP" ]; then
+            echo "::error::找不到编译产物 $APP；请核对 scheme 名是否为 Z30Mate、工程文件是否在仓库根目录 Z30MateApp.xcodeproj"
+            echo "实际找到的 .app 目录："
+            find "$RUNNER_TEMP/DerivedData/Build/Products" -maxdepth 3 -type d -name '*.app' || true
+            exit 1
+          fi
+
+          # 文件名要能一眼看出版本；分支名里的 / 换成 -，避免非法文件名
+          SAFE_REF="$(printf '%s' "$GITHUB_REF_NAME" | tr '/' '-')"
+          IPA_NAME="Z30Mate-unsigned-${SAFE_REF}-${GITHUB_RUN_NUMBER}.ipa"
+
+          STAGE="$RUNNER_TEMP/ipa-stage"
+          mkdir -p "$STAGE/Payload"
+          cp -R "$APP" "$STAGE/Payload/Z30Mate.app"
+
+          # zip 必须以 Payload 为根目录，否则侧载工具识别不了 IPA
+          ( cd "$STAGE" && zip -qry "$RUNNER_TEMP/$IPA_NAME" Payload )
+
+          mkdir -p artifacts
+          cp "$RUNNER_TEMP/$IPA_NAME" "artifacts/$IPA_NAME"
+          ( cd artifacts && shasum -a 256 "$IPA_NAME" > "$IPA_NAME.sha256" )
+
+          echo "IPA_NAME=$IPA_NAME" >> "$GITHUB_ENV"
+          ls -lh artifacts
+
+      - name: 上传 IPA 与校验和
+        uses: actions/upload-artifact@v4
+        with:
+          # 工件名只用运行号，避免分支名含 / 导致非法工件名
+          name: Z30Mate-unsigned-${{ github.run_number }}
+          path: artifacts/*
+          if-no-files-found: error
+          # artifact 保留 14 天；本地下载后建议自行留档
+          retention-days: 14

@@ -1,0 +1,71 @@
+Z30Mate - Third Party Licenses and Data Attribution
+====================================================
+
+This file lives at the project root (next to Package.swift). Add it to the App
+target's Copy Bundle Resources before App Store submission.
+
+--------------------------------------------------------------------------
+EXIFKit - https://github.com/injekim/EXIFKit
+Pinned version: 0.1.0 (tag v0.1.0, commit 32fff5b7)
+License: MIT
+--------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 INJE™
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------
+Camera data attribution (factual data only; no third-party code bundled)
+--------------------------------------------------------------------------
+
+Camera specifications: Nikon official public specs; sensor data reference openMVG/CameraSensorSizeDatabase (MIT); video data reference OpenSpecs.Video (CC BY 4.0).
+
+Nikon is a trademark of Nikon Corporation. Z30Mate is not affiliated with or
+endorsed by Nikon Corporation; only factual specifications are reproduced.
+
+--------------------------------------------------------------------------
+Not included in this project
+--------------------------------------------------------------------------
+
+NSG (AGPL-3.0) and airnef (GPL-3.0) were consulted for protocol research only.
+NSG(AGPL-3.0)/airnef(GPL-3.0) 未纳入本工程：两者代码均未链接、未复制、未随
+Z30Mate 分发。AGPL/GPL 代码被刻意排除，以避免传染性许可义务。
+
+--------------------------------------------------------------------------
+V1.1 PTP/IP protocol research attribution (protocol facts only, no code copied)
+--------------------------------------------------------------------------
+
+The PTP/IP operation codes, device property codes, and packet framing used in
+Services/Connection/PTPIP/ are protocol facts cross-checked from public sources.
+No source code was copied or translated from the projects below; the Swift
+implementation is original. Their research is acknowledged here:
+
+- tejasChg/z-sync (MIT) - Z30 Wi-Fi transfer flow reference (Kotlin). Flow concepts only; no code copied.
+- DethCount/ptpip-d5300 (MIT) - SetDevicePropValue usage reference. Protocol behavior reference only; no code translated.
+- erik-sutton95/OpenZCine (Apache-2.0) - PTP/IP command catalog and packet documentation (opencapture.org). Protocol documentation reference only; no code copied.
+- AchooLuv/NikonLink (license unknown) - docs/PROTOCOL.md code table read as protocol facts only; no code copied, not bundled.
+- e100 Nikon PTP PIN pairing Gist (no explicit license) - pairing concept only; no code copied.
+- gphoto.org PTP/IP documentation - public protocol framing reference.
+- darkgrade.com slate PTP property code tables - public protocol code reference.
+
+V1.1 说明：PTP/IP 指令码与帧结构均为公开协议事实，实现为原创 Swift 代码，
+未复制或翻译上述任何项目的代码。此段为研究致谢与事实来源标注，非许可义务。
+参见 docs/PROTOCOL_RESEARCH.md 与 SPEC_V1.1.md §4.2/§5.3。

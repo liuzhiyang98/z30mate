@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "camera": {
+    "id": "nikon-z30",
+    "make": "Nikon",
+    "model": "Z30",
+    "mount": "Nikon Z",
+    "sensor": {
+      "type": "CMOS (DX)",
+      "widthMm": 23.5,
+      "heightMm": 15.7,
+      "cropFactor": 1.5,
+      "megapixels": 20.88,
+      "cocMm": 0.02
+    },
+    "processor": "EXPEED 6",
+    "autofocusPoints": 209,
+    "iso": { "nativeMin": 100, "nativeMax": 51200, "expandedMin": 100, "expandedMax": 204800 },
+    "video": [
+      { "format": "4K UHD", "maxFrameRate": 30 },
+      { "format": "FHD", "maxFrameRate": 120 }
+    ],
+    "display": { "sizeInches": 3.0, "type": "翻折触摸屏" },
+    "shutter": { "fastest": "1/4000", "slowest": "30s", "flashSync": "1/200" },
+    "battery": "EN-EL25",
+    "storage": "双 UHS-I SD",
+    "weightGrams": 405
+  }
+}
