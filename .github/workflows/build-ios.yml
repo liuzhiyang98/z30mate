@@ -8,7 +8,7 @@
 #   2. 公开仓库的 macOS runner 免费；私有仓库会消耗账户 Actions 分钟配额（macOS 按 10 倍计）。
 #   3. 产物是「未签名 IPA」，只能侧载到自己的 iPhone，不能上架、不能分发给别人。
 
-name: 构建未签名 IPA（Z30Mate）
+name: 构建未签名 IPA（Z30Mate + Z30MateProbe）
 
 on:
   push:
@@ -32,9 +32,15 @@ permissions:
 
 jobs:
   build:
-    name: 编译未签名 IPA
+    name: 编译未签名 IPA (${{ matrix.scheme }})
     runs-on: macos-latest
     timeout-minutes: 45
+    # 两个 scheme 共用一份流水线：主 App + V2.0 真机探针。
+    # 两 target 共享 PTPIP 源码的引用（不复制），故共用 DerivedData 即可。
+    strategy:
+      fail-fast: false
+      matrix:
+        scheme: [Z30Mate, Z30MateProbe]
 
     steps:
       - name: 检出源码
@@ -79,7 +85,7 @@ jobs:
           set -o pipefail
           xcodebuild \
             -project Z30MateApp.xcodeproj \
-            -scheme Z30Mate \
+            -scheme ${{ matrix.scheme }} \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
@@ -117,9 +123,9 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/Z30Mate.app"
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/${{ matrix.scheme }}.app"
           if [ ! -d "$APP" ]; then
-            echo "::error::找不到编译产物 $APP；请核对 scheme 名是否为 Z30Mate、工程文件是否在仓库根目录 Z30MateApp.xcodeproj"
+            echo "::error::找不到编译产物 $APP；请核对 scheme 名是否为 ${{ matrix.scheme }}、工程文件是否在仓库根目录 Z30MateApp.xcodeproj"
             echo "实际找到的 .app 目录："
             find "$RUNNER_TEMP/DerivedData/Build/Products" -maxdepth 3 -type d -name '*.app' || true
             exit 1
@@ -127,11 +133,11 @@ jobs:
 
           # 文件名要能一眼看出版本；分支名里的 / 换成 -，避免非法文件名
           SAFE_REF="$(printf '%s' "$GITHUB_REF_NAME" | tr '/' '-')"
-          IPA_NAME="Z30Mate-unsigned-${SAFE_REF}-${GITHUB_RUN_NUMBER}.ipa"
+          IPA_NAME="${{ matrix.scheme }}-unsigned-${SAFE_REF}-${GITHUB_RUN_NUMBER}.ipa"
 
           STAGE="$RUNNER_TEMP/ipa-stage"
           mkdir -p "$STAGE/Payload"
-          cp -R "$APP" "$STAGE/Payload/Z30Mate.app"
+          cp -R "$APP" "$STAGE/Payload/${{ matrix.scheme }}.app"
 
           # zip 必须以 Payload 为根目录，否则侧载工具识别不了 IPA
           ( cd "$STAGE" && zip -qry "$RUNNER_TEMP/$IPA_NAME" Payload )
@@ -146,8 +152,8 @@ jobs:
       - name: 上传 IPA 与校验和
         uses: actions/upload-artifact@v4
         with:
-          # 工件名只用运行号，避免分支名含 / 导致非法工件名
-          name: Z30Mate-unsigned-${{ github.run_number }}
+          # 工件名只用 scheme + 运行号，避免分支名含 / 导致非法工件名；两个 scheme 各自独立工件
+          name: ${{ matrix.scheme }}-unsigned-${{ github.run_number }}
           path: artifacts/*
           if-no-files-found: error
           # artifact 保留 14 天；本地下载后建议自行留档

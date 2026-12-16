@@ -83,6 +83,23 @@
 		5A963CF359AE5F68E312A57B /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A447550437D4C2B69F77A3 /* PhotoLibraryService.swift */; };
 		4F91873C0A9F49EAABDAA605 /* PhotosLibraryAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A69DA5AFA37AB675EF98A043 /* PhotosLibraryAdapter.swift */; };
 		0FC550F05D43ABAFD814F39A /* Z30MateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AACB683906671E9B869BB1A /* Z30MateApp.swift */; };
+		4B13466FFFF9B3A57DB61855 /* CommandTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E7B766B23E459F2AC1588B /* CommandTestView.swift */; };
+		D4B630669DF53DF8472EA846 /* ConnectionStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54FFC7B6E8341ADFFBCE7939 /* ConnectionStatusView.swift */; };
+		6C0EC267971733E30F62A394 /* LogExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3132F8795942090097AFB661 /* LogExportView.swift */; };
+		E54A7BA0FF17EE71FA7922E5 /* PTPIPSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C84ABEC121264441FB1F61 /* PTPIPSession.swift */; };
+		E8D35D5AA5C185AE76C59B86 /* PTPIPSessionSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59B664BCD71E5A2990B175B /* PTPIPSessionSupport.swift */; };
+		534376BCB0C8EA9C8ED9059F /* ProbeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D4BAD7FCA70B061BD289C4 /* ProbeApp.swift */; };
+		1C03ED73F2D72D83FD98B295 /* ProbeCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38735FD2B4ECCBD16E0D553 /* ProbeCommand.swift */; };
+		67D497261F739F47B7A5C6F7 /* ProbeLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDE83640617C2C7362DEADA /* ProbeLogStore.swift */; };
+		20E092147DDEAF7A6AD3EBB3 /* ProbeRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE830D0E77E9CB413BCF1B7 /* ProbeRootView.swift */; };
+		FD20473C06211224D167CB12 /* ProbeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270A842460A9BBE4C289A6D6 /* ProbeViewModel.swift */; };
+		2A5F85EA643AE8B83B234F4A /* PTPIPPacket.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = D485436D9ABED29F57B33D7C /* PTPIPPacket.swift */; };
+		32CE485ECC4E85CDA26BAEC8 /* PropertyCodec.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 116A2F0A0B8772B307EEBB9E /* PropertyCodec.swift */; };
+		B5638A065C1B1F3F14196F19 /* PTPIPError.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = A50E5BD51BDC7D549B234C45 /* PTPIPError.swift */; };
+		6E28036BFBDB8973D40561DE /* PTPTypes.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 797EAE649B9E7E30B1DA8E2A /* PTPTypes.swift */; };
+		71282E065A81B776EC52B26C /* ParameterValue.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 21592BB146C352D8CD8A3702 /* ParameterValue.swift */; };
+		F1544FC0D23D2FDCCB9EC4CC /* DeviceProperty.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 389C478FA21C3C93DA7ABFA8 /* DeviceProperty.swift */; };
+		2348BA6DE81FF839D5F3ED9F /* Z30Error.swift in Sources (probe shared) */ = {isa = PBXBuildFile; fileRef = 37C60B639C063CCDC75B9887 /* Z30Error.swift */; };
 		3633324507F3C2D0C6A142B1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3286332F3CBC08D25950F43 /* Assets.xcassets */; };
 		DD19533243727405824CAA2D /* learning_cards.json in Resources */ = {isa = PBXBuildFile; fileRef = 1F59B3618CBF879494544F84 /* learning_cards.json */; };
 		3956B7AAD4563D84360D87A4 /* scene_presets.json in Resources */ = {isa = PBXBuildFile; fileRef = 731DF9DE26EABBDA76BE745D /* scene_presets.json */; };
@@ -176,6 +193,16 @@
 		FB8406503CB36C567AF79F3C /* SceneEnhanceStyleTests.swift (SPM test, not in app target) */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneEnhanceStyleTests.swift; sourceTree = "<group>"; };
 		33ED2493CF90CB7C1C08C5BB /* WatermarkTextTests.swift (SPM test, not in app target) */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatermarkTextTests.swift; sourceTree = "<group>"; };
 		8AACB683906671E9B869BB1A /* Z30MateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Z30MateApp.swift; sourceTree = "<group>"; };
+		A5E7B766B23E459F2AC1588B /* CommandTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandTestView.swift; sourceTree = "<group>"; };
+		54FFC7B6E8341ADFFBCE7939 /* ConnectionStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStatusView.swift; sourceTree = "<group>"; };
+		3132F8795942090097AFB661 /* LogExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogExportView.swift; sourceTree = "<group>"; };
+		11C84ABEC121264441FB1F61 /* PTPIPSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPIPSession.swift; sourceTree = "<group>"; };
+		A59B664BCD71E5A2990B175B /* PTPIPSessionSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPIPSessionSupport.swift; sourceTree = "<group>"; };
+		64D4BAD7FCA70B061BD289C4 /* ProbeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeApp.swift; sourceTree = "<group>"; };
+		C38735FD2B4ECCBD16E0D553 /* ProbeCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeCommand.swift; sourceTree = "<group>"; };
+		1EDE83640617C2C7362DEADA /* ProbeLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeLogStore.swift; sourceTree = "<group>"; };
+		EBE830D0E77E9CB413BCF1B7 /* ProbeRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeRootView.swift; sourceTree = "<group>"; };
+		270A842460A9BBE4C289A6D6 /* ProbeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeViewModel.swift; sourceTree = "<group>"; };
 		A0326F23FCD082BF4AA6186A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		15DD25697BDDA0E3ECF5B531 /* Info-Plist.snippet.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Info-Plist.snippet.txt; sourceTree = "<group>"; };
 		B3286332F3CBC08D25950F43 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -185,6 +212,7 @@
 		BCEC47CD682EDCF0E6C79E28 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2F194D16DDC28E096AC03E8A /* THIRD_PARTY_LICENSES.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = THIRD_PARTY_LICENSES.txt; sourceTree = "<group>"; };
 		69B95BA0FCDE6A91155E4A40 /* Z30Mate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Z30Mate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		25A3C623B55BEC1E3D995727 /* Z30MateProbe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Z30MateProbe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -196,6 +224,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		16751129F34642FE707A5911 /* Frameworks (probe) */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -203,6 +238,7 @@
 			isa = PBXGroup;
 			children = (
 				D6199450E4D1DCF3DC5FAAC9 /* Z30Mate */,
+				076AF89033049BA8D525F355 /* ProbeApp */,
 				74C2924BB5869C6213D26446 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -638,10 +674,29 @@
 			path = Z30Mate;
 			sourceTree = "<group>";
 		};
+		076AF89033049BA8D525F355 /* ProbeApp */ = {
+			isa = PBXGroup;
+			children = (
+				A5E7B766B23E459F2AC1588B /* CommandTestView.swift */,
+				54FFC7B6E8341ADFFBCE7939 /* ConnectionStatusView.swift */,
+				3132F8795942090097AFB661 /* LogExportView.swift */,
+				11C84ABEC121264441FB1F61 /* PTPIPSession.swift */,
+				A59B664BCD71E5A2990B175B /* PTPIPSessionSupport.swift */,
+				64D4BAD7FCA70B061BD289C4 /* ProbeApp.swift */,
+				C38735FD2B4ECCBD16E0D553 /* ProbeCommand.swift */,
+				1EDE83640617C2C7362DEADA /* ProbeLogStore.swift */,
+				EBE830D0E77E9CB413BCF1B7 /* ProbeRootView.swift */,
+				270A842460A9BBE4C289A6D6 /* ProbeViewModel.swift */,
+			);
+			name = ProbeApp;
+			path = ProbeApp;
+			sourceTree = "<group>";
+		};
 		74C2924BB5869C6213D26446 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				69B95BA0FCDE6A91155E4A40 /* Z30Mate.app */,
+				25A3C623B55BEC1E3D995727 /* Z30MateProbe.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -669,6 +724,25 @@
 			productReference = 69B95BA0FCDE6A91155E4A40 /* Z30Mate.app */;
 			productType = "com.apple.product-type.application";
 		};
+		EDDFF589B73430DD3C260521 /* Z30MateProbe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2E4A00064E3F14B4C83BD732 /* Build configuration list for PBXNativeTarget "Z30MateProbe" */;
+			buildPhases = (
+				6CF9B89AB06E766F6513CAD7 /* Sources */,
+				16751129F34642FE707A5911 /* Frameworks */,
+				D2179EF94C4E781BEBDA3EB3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Z30MateProbe;
+			packageProductDependencies = (
+			);
+			productName = Z30MateProbe;
+			productReference = 25A3C623B55BEC1E3D995727 /* Z30MateProbe.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -679,6 +753,9 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					9D5B0E6E6864AFD22EAC4E69 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					EDDFF589B73430DD3C260521 = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
@@ -700,6 +777,7 @@
 			projectRoot = "";
 			targets = (
 				9D5B0E6E6864AFD22EAC4E69 /* Z30Mate */,
+				EDDFF589B73430DD3C260521 /* Z30MateProbe */,
 			);
 		};
 /* End PBXProject section */
@@ -715,6 +793,13 @@
 				6155553C8E4AFBD1293265A0 /* z30_specs.json in Resources */,
 				15656901677E0AFE894C7FC0 /* PrivacyInfo.xcprivacy in Resources */,
 				5B5BE15EA0BF51FC90B44C95 /* THIRD_PARTY_LICENSES.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2179EF94C4E781BEBDA3EB3 /* Resources (probe) */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -801,6 +886,30 @@
 				5A963CF359AE5F68E312A57B /* PhotoLibraryService.swift in Sources */,
 				4F91873C0A9F49EAABDAA605 /* PhotosLibraryAdapter.swift in Sources */,
 				0FC550F05D43ABAFD814F39A /* Z30MateApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6CF9B89AB06E766F6513CAD7 /* Sources (probe) */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B13466FFFF9B3A57DB61855 /* CommandTestView.swift in Sources */,
+				D4B630669DF53DF8472EA846 /* ConnectionStatusView.swift in Sources */,
+				6C0EC267971733E30F62A394 /* LogExportView.swift in Sources */,
+				E54A7BA0FF17EE71FA7922E5 /* PTPIPSession.swift in Sources */,
+				E8D35D5AA5C185AE76C59B86 /* PTPIPSessionSupport.swift in Sources */,
+				534376BCB0C8EA9C8ED9059F /* ProbeApp.swift in Sources */,
+				1C03ED73F2D72D83FD98B295 /* ProbeCommand.swift in Sources */,
+				67D497261F739F47B7A5C6F7 /* ProbeLogStore.swift in Sources */,
+				20E092147DDEAF7A6AD3EBB3 /* ProbeRootView.swift in Sources */,
+				FD20473C06211224D167CB12 /* ProbeViewModel.swift in Sources */,
+				2A5F85EA643AE8B83B234F4A /* PTPIPPacket.swift in Sources (probe shared) */,
+				32CE485ECC4E85CDA26BAEC8 /* PropertyCodec.swift in Sources (probe shared) */,
+				B5638A065C1B1F3F14196F19 /* PTPIPError.swift in Sources (probe shared) */,
+				6E28036BFBDB8973D40561DE /* PTPTypes.swift in Sources (probe shared) */,
+				71282E065A81B776EC52B26C /* ParameterValue.swift in Sources (probe shared) */,
+				F1544FC0D23D2FDCCB9EC4CC /* DeviceProperty.swift in Sources (probe shared) */,
+				2348BA6DE81FF839D5F3ED9F /* Z30Error.swift in Sources (probe shared) */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -911,6 +1020,63 @@
 			};
 			name = Release;
 		};
+		067D0D7ADD6FF920585260F7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ProbeApp/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.z30mate.probe;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		517AAA45F217C734C0D6CD7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ProbeApp/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.z30mate.probe;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -928,6 +1094,15 @@
 			buildConfigurations = (
 				BEE63EFB48D77F5F0779072E /* Debug */,
 				38D970D22AA607A1AB0D1E51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2E4A00064E3F14B4C83BD732 /* Build configuration list for PBXNativeTarget Z30MateProbe */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				067D0D7ADD6FF920585260F7 /* Debug */,
+				517AAA45F217C734C0D6CD7F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
