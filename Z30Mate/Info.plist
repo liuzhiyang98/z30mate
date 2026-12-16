@@ -25,7 +25,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>仅用于读取你选择的照片的拍摄参数（快门、光圈、ISO、焦距），照片不会上传或离开你的设备。</string>
+	<string>用于读取你选择的照片的拍摄参数、预览与本地出片。核心功能全部在你的设备上完成，照片不会上传；只有当你主动开启 AI 精修并逐次确认后，当次选中的那一张才会上传处理。</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>仅在你主动连接尼康 Z30 相机时，用于与相机建立本地 Wi-Fi 连接（PTP/IP，端口 15740）传图与读取参数；不连接外部网络，不上传数据到云端。</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIRequiredDeviceCapabilities</key>
