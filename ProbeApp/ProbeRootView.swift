@@ -75,12 +75,22 @@ struct ProbeStatusLamp: View {
 struct ProbeErrorBanner: View {
     let message: String?
 
+    private var iconName: String {
+        message == nil ? "checkmark.circle" : "exclamationmark.triangle.fill"
+    }
+
+    private var titleText: String {
+        message == nil ? "当前无错误" : "错误（原样显示，未吞成成功）"
+    }
+
+    private var isError: Bool { message != nil }
+
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: message == nil ? "checkmark.circle" : "exclamationmark.triangle.fill")
-                .foregroundStyle(message == nil ? .secondary : .red)
+            Image(systemName: iconName)
+                .foregroundStyle(isError ? Color.red : Color.gray)
             VStack(alignment: .leading, spacing: 4) {
-                Text(message == nil ? "当前无错误" : "错误（原样显示，未吞成成功）")
+                Text(titleText)
                     .font(.body.weight(.semibold))
                 if let message {
                     Text(message)
@@ -93,7 +103,7 @@ struct ProbeErrorBanner: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            message == nil ? Color.gray.opacity(0.12) : Color.red.opacity(0.12),
+            (isError ? Color.red : Color.gray).opacity(0.12),
             in: RoundedRectangle(cornerRadius: 12)
         )
         .accessibilityLabel(message ?? "当前无错误")

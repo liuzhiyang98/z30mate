@@ -143,21 +143,21 @@ actor PTPIPSession {
                 continuation.resume(throwing: PTPIPError.timeout("建立 TCP 连接超时"))
                 return
             }
-            connection.state_update_handler = { state in
+            connection.stateUpdateHandler = { state in
                 switch state {
                 case .ready:
                     gate.fire {
-                        connection.state_update_handler = nil // 断开回调自持有环
+                        connection.stateUpdateHandler = nil // 断开回调自持有环
                         continuation.resume(returning: connection)
                     }
                 case .failed(let error):
                     gate.fire {
-                        connection.state_update_handler = nil
+                        connection.stateUpdateHandler = nil
                         continuation.resume(throwing: normalizedPTPIPError(error))
                     }
                 case .cancelled:
                     gate.fire {
-                        connection.state_update_handler = nil
+                        connection.stateUpdateHandler = nil
                         continuation.resume(throwing: PTPIPError.invalidInput("TCP 连接被取消"))
                     }
                 default:
@@ -167,7 +167,7 @@ actor PTPIPSession {
             connection.start(queue: connectionQueue)
             DispatchQueue.global().asyncAfter(deadline: .now() + remaining) {
                 gate.fire {
-                    connection.state_update_handler = nil
+                    connection.stateUpdateHandler = nil
                     connection.cancel()
                     continuation.resume(throwing: PTPIPError.timeout("建立 TCP 连接超时"))
                 }

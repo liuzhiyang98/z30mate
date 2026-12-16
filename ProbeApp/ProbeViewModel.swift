@@ -77,8 +77,9 @@ final class ProbeViewModel {
 
         guard wifiConfirmed else {
             markDisconnected()
-            lastError = "SSID 为空：未能读取当前 Wi-Fi SSID。请在「连接状态」页手动填入相机热点名（形如 Z30_xxxx）后再连接。"
-            appendLocalError(lastError, hwTag: "HW-02")
+            let message = "SSID 为空：未能读取当前 Wi-Fi SSID。请在「连接状态」页手动填入相机热点名（形如 Z30_xxxx）后再连接。"
+            lastError = message
+            appendLocalError(message, hwTag: "HW-02")
             return
         }
 
@@ -114,8 +115,9 @@ final class ProbeViewModel {
             } else {
                 markDisconnected()
             }
-            lastError = describe(error)
-            appendLocalError(lastError, hwTag: "HW-02")
+            let message = describe(error)
+            lastError = message
+            appendLocalError(message, hwTag: "HW-02")
         }
     }
 
@@ -161,8 +163,9 @@ final class ProbeViewModel {
                 firmwareVersion = extractFirmware(from: raw)
             }
         } catch {
-            lastError = describe(error)
-            appendLocalError(lastError, hwTag: command.hwTag)
+            let message = describe(error)
+            lastError = message
+            appendLocalError(message, hwTag: command.hwTag)
         }
     }
 
